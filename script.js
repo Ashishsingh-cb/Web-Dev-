@@ -203,3 +203,55 @@
     
 //     name.value=""
 // })
+function doHomework() {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      let homeworkDone = true;
+
+      if (homeworkDone) {
+        console.log("Homework is done");
+        resolve("Homework complete");
+      } else {
+        reject("Homework not done");
+      }
+    }, 3000);
+  });
+}
+
+function eatDinner() {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      console.log("Dinner finished");
+      resolve("Dinner complete");
+    }, 2000);
+  });
+}
+
+function goToPlayground() {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      console.log("Played in the playground");
+      resolve("Playtime complete");
+    }, 1000);
+  });
+}
+
+// ✅ Promise Chaining
+doHomework()
+  .then((data) => {
+    console.log(data);
+    return eatDinner();
+  })
+  .then((data) => {
+    console.log(data);
+    return goToPlayground();
+  })
+  .then((data) => {
+    console.log(data);
+  })
+  .catch((error) => {
+    console.log("Something went wrong:", error);
+  })
+  .finally(() => {
+    console.log("Day ended - Go to sleep");
+  });
